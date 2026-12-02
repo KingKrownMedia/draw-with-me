@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Draw With Me for Parents</title>
-<meta name="description" content="Draw With Me is a free drawing app for kids. Step by step lessons, a friendly voice guide, no ads and no sign in. Here is how to add it to your child's tablet.">
+<meta name="description" content="Draw With Me is a free drawing app for kids. 34 step by step lessons, numbers, shapes, colouring and a sticker book, with a friendly voice guide. No ads and no sign in.">
 <meta property="og:title" content="Draw With Me: free drawing lessons for kids">
 <meta property="og:description" content="Step by step lessons with a friendly voice guide. Free forever, no ads, no sign in.">
 <meta property="og:image" content="https://kingkrownmedia.github.io/draw-with-me/parents/home.jpg">
@@ -59,7 +59,7 @@ img{max-width:100%;height:auto;display:block}
 .ipad{background:var(--ink);border-radius:clamp(22px,3vw,36px);padding:clamp(12px,1.6vw,20px);box-shadow:12px 14px 0 rgba(29,27,58,.18);transform:rotate(1.5deg)}
 .ipad img{border-radius:clamp(10px,1.3vw,16px);width:100%;aspect-ratio:1180/820;object-fit:cover}
 /* screens */
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);margin-top:36px}
+.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,36px);margin-top:36px}
 .shot{background:var(--white);border:var(--line);border-radius:26px;overflow:hidden;box-shadow:0 7px 0 var(--ink)}
 .shot img{width:100%;aspect-ratio:1180/820;object-fit:cover;border-bottom:var(--line)}
 .shot div{padding:18px 22px 22px}
@@ -72,7 +72,7 @@ img{max-width:100%;height:auto;display:block}
 .f svg{width:54px;height:54px;margin-bottom:12px}
 .f h3{margin-bottom:6px}
 /* lessons */
-.topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:32px}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:32px}
 .t{border:var(--line);border-radius:22px;overflow:hidden;background:var(--white)}
 .t b{display:block;font:700 20px Fredoka,system-ui,sans-serif;color:#fff;padding:12px 18px;border-bottom:var(--line)}
 .t ul{margin:0;padding:14px 18px 16px 36px;font-weight:700}
@@ -108,7 +108,7 @@ details p{padding:0 0 16px}
 footer{background:var(--ink);color:var(--paper);padding:40px 0}
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
 footer .btn{box-shadow:none;border-color:var(--paper)}
-@media(max-width:900px){.heroGrid,.instGrid{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.side{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.heroGrid,.instGrid{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.side{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.split,.faq,.fgrid,.side{grid-template-columns:minmax(0,1fr)}.bar nav{display:none}.ipad{transform:none}.btn{width:100%}.lede{max-width:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
@@ -126,14 +126,14 @@ footer .btn{box-shadow:none;border-color:var(--paper)}
   <div class="wrap heroGrid">
     <div>
       <h1>Drawing lessons your kid can follow on their own</h1>
-      <p class="lede">A friendly voice walks your child through each drawing, one line at a time. They draw on paper or right on the tablet. Free forever, with no ads and no sign in.</p>
+      <p class="lede">A friendly voice walks your child through each drawing, one line at a time. They learn numbers and shapes, colour in their art and collect stickers. Free forever, with no ads and no sign in.</p>
       <div class="ctas">
         <a class="btn" href="#install">How to add it to a tablet</a>
         <a class="btn alt" href="https://kingkrownmedia.github.io/draw-with-me/">Open the app</a>
       </div>
-      <div class="chips"><span class="chip"><i></i>100% free</span><span class="chip"><i></i>No ads</span><span class="chip"><i></i>No accounts</span><span class="chip"><i></i>Ages 4 to 8</span></div>
+      <div class="chips"><span class="chip"><i></i>100% free</span><span class="chip"><i></i>No ads</span><span class="chip"><i></i>No accounts</span><span class="chip"><i></i>34 lessons</span><span class="chip"><i></i>Ages 4 to 8</span></div>
     </div>
-    <div class="ipad"><img src="home.jpg" alt="The Draw With Me home screen showing twelve lesson cards: soccer ball, trophy, goal, cat, fish, lion, gold medal, black belt, big kick, car, rocket and airplane" width="1400" height="973"></div>
+    <div class="ipad"><img src="home.jpg" alt="The Draw With Me home screen with topic buttons for numbers, shapes, Christmas, sports, animals, taekwondo and things that go, above number lesson cards" width="1400" height="973"></div>
   </div>
 </section>
 
@@ -141,9 +141,10 @@ footer .btn{box-shadow:none;border-color:var(--paper)}
   <div class="wrap">
     <h2>See how it works</h2>
     <p class="intro">Each lesson breaks a drawing into small steps. The new lines show in red, a cheerful voice reads the step out loud, and your child taps Next when they are ready.</p>
-    <div class="split">
-      <figure class="shot" style="margin:0"><img src="lesson.jpg" alt="A lion lesson: the step shows two red ears on the left, and the child's own drawing on the right with a trace outline" loading="lazy" width="1400" height="973"><div><h3>Draw on the tablet</h3><p>A drawing pad sits right next to the lesson, with crayon colours, thin and fat lines, an eraser, undo, and a faint outline to trace over.</p></div></figure>
-      <figure class="shot" style="margin:0"><img src="paper.jpg" alt="Paper mode: the lion lesson shown large with a reminder to grab a pencil and paper" loading="lazy" width="1400" height="973"><div><h3>Or draw on real paper</h3><p>Switch to Paper mode and the lesson fills the screen. Your child copies each step with a pencil, just like a real art class.</p></div></figure>
+    <div class="split three">
+      <figure class="shot" style="margin:0"><img src="lesson.jpg" alt="A lion lesson: the step shows two red ears on the left, and the child's own drawing on the right with a trace outline" loading="lazy" width="1400" height="973"><div><h3>Draw it step by step</h3><p>Draw right on the tablet with crayon colours and a faint outline to trace, or switch to Paper mode and copy each step with a pencil.</p></div></figure>
+      <figure class="shot" style="margin:0"><img src="color.jpg" alt="A finished snowman being coloured in with the Fill tool: blue sky, red hat, yellow body" loading="lazy" width="1400" height="973"><div><h3>Colour it in</h3><p>At the end of every lesson, tap Fill, pick a colour and tap inside the lines, just like a colouring book.</p></div></figure>
+      <figure class="shot" style="margin:0"><img src="stickers.jpg" alt="The sticker book with eleven of thirty four stickers collected, including a snowman, cat, robot and car" loading="lazy" width="1400" height="973"><div><h3>Collect stickers</h3><p>Every finished lesson unlocks a sticker. Kids keep coming back to fill their sticker book.</p></div></figure>
     </div>
   </div>
 </section>
@@ -153,19 +154,22 @@ footer .btn{box-shadow:none;border-color:var(--paper)}
     <h2>Made for little hands</h2>
     <div class="fgrid">
       <div class="f"><svg viewBox="0 0 54 54"><rect x="3" y="3" width="48" height="48" rx="14" fill="#2b59c3" stroke="#1d1b3a" stroke-width="3"/><path d="M16 23v8h6l8 7V16l-8 7z" fill="#fff" stroke="#1d1b3a" stroke-width="2.5" stroke-linejoin="round"/><path d="M35 21a8 8 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><h3>A voice that guides</h3><p>Every step is read out loud by a warm, upbeat voice, so kids who are still learning to read can follow along.</p></div>
-      <div class="f"><svg viewBox="0 0 54 54"><rect x="3" y="3" width="48" height="48" rx="14" fill="#2bb673" stroke="#1d1b3a" stroke-width="3"/><path d="M27 13l4 9 10 1-7.5 6.5L36 40l-9-5.5L18 40l2.5-10.5L13 23l10-1z" fill="#ffd23f" stroke="#1d1b3a" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Stars and cheers</h3><p>Finishing a drawing earns a star, confetti and a cheer. Drawings made on the tablet are saved to a My art gallery.</p></div>
-      <div class="f"><svg viewBox="0 0 54 54"><rect x="3" y="3" width="48" height="48" rx="14" fill="#ef3e36" stroke="#1d1b3a" stroke-width="3"/><rect x="16" y="24" width="22" height="16" rx="3" fill="#fff" stroke="#1d1b3a" stroke-width="2.5"/><path d="M20 24v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#1d1b3a" stroke-width="2.5"/></svg><h3>Safe and private</h3><p>No ads, no in app purchases, no chat and no accounts. Drawings and stars stay on your child's device.</p></div>
+      <div class="f"><svg viewBox="0 0 54 54"><rect x="3" y="3" width="48" height="48" rx="14" fill="#2bb673" stroke="#1d1b3a" stroke-width="3"/><path d="M27 13l4 9 10 1-7.5 6.5L36 40l-9-5.5L18 40l2.5-10.5L13 23l10-1z" fill="#ffd23f" stroke="#1d1b3a" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Stickers and cheers</h3><p>Finishing a drawing earns a new sticker, confetti and a cheer. Drawings made on the tablet are saved in a My drawings gallery.</p></div>
+      <div class="f"><svg viewBox="0 0 54 54"><rect x="3" y="3" width="48" height="48" rx="14" fill="#ef3e36" stroke="#1d1b3a" stroke-width="3"/><rect x="16" y="24" width="22" height="16" rx="3" fill="#fff" stroke="#1d1b3a" stroke-width="2.5"/><path d="M20 24v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#1d1b3a" stroke-width="2.5"/></svg><h3>Safe and private</h3><p>No ads, no in app purchases, no chat and no accounts. Drawings and stickers stay on your child's device.</p></div>
       <div class="f"><svg viewBox="0 0 54 54"><rect x="3" y="3" width="48" height="48" rx="14" fill="#ff8c2b" stroke="#1d1b3a" stroke-width="3"/><path d="M14 30a13 13 0 0 1 26 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M20 30a7 7 0 0 1 14 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="27" cy="31" r="3" fill="#fff"/><path d="M13 41L41 13" stroke="#1d1b3a" stroke-width="3" stroke-linecap="round"/></svg><h3>Works offline</h3><p>After the first visit the app keeps working without internet, so it is great for car rides and waiting rooms.</p></div>
       <div class="f"><svg viewBox="0 0 54 54"><rect x="3" y="3" width="48" height="48" rx="14" fill="#ffd23f" stroke="#1d1b3a" stroke-width="3"/><rect x="14" y="12" width="26" height="30" rx="4" fill="#fff" stroke="#1d1b3a" stroke-width="2.5"/><circle cx="27" cy="37" r="1.8" fill="#1d1b3a"/></svg><h3>Big and simple</h3><p>Large buttons, very few words and nothing to get lost in. Built for kids around 4 to 8.</p></div>
-      <div class="f"><svg viewBox="0 0 54 54"><rect x="3" y="3" width="48" height="48" rx="14" fill="#8a4fd8" stroke="#1d1b3a" stroke-width="3"/><path d="M17 27a10 10 0 0 1 17-7l3 3M37 27a10 10 0 0 1-17 7l-3-3" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M37 16v7h-7M17 38v-7h7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Always up to date</h3><p>New lessons show up on their own. There is nothing to update or reinstall.</p></div>
+      <div class="f"><svg viewBox="0 0 54 54"><rect x="3" y="3" width="48" height="48" rx="14" fill="#8a4fd8" stroke="#1d1b3a" stroke-width="3"/><path d="M17 27a10 10 0 0 1 17-7l3 3M37 27a10 10 0 0 1-17 7l-3-3" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M37 16v7h-7M17 38v-7h7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Learn while drawing</h3><p>Trace the numbers 0 to 10 and count objects out loud. Build pictures from circles, squares and triangles.</p></div>
     </div>
   </div>
 </section>
 
 <section class="band" id="lessons">
   <div class="wrap">
-    <h2>12 lessons to start, with more on the way</h2>
+    <h2>34 lessons to start, with more on the way</h2>
     <div class="topics">
+      <div class="t"><b style="background:#8a4fd8">Numbers</b><ul><li>Trace 0 to 10</li><li>Count apples, balloons and more</li></ul></div>
+      <div class="t"><b style="background:#ff6fae">Shapes</b><ul><li>Circle sun</li><li>Square robot</li><li>Triangle pizza</li><li>Star friend, heart bug</li><li>Shape house</li></ul></div>
+      <div class="t"><b style="background:#0f7b6c">Christmas</b><ul><li>Christmas tree</li><li>Snowman</li><li>Present</li><li>Candy cane</li><li>Gingerbread</li></ul></div>
       <div class="t"><b style="background:var(--green)">Soccer and sports</b><ul><li>Soccer ball</li><li>Trophy</li><li>Goal</li></ul></div>
       <div class="t"><b style="background:var(--orange)">Animals</b><ul><li>Cat</li><li>Fish</li><li>Lion</li></ul></div>
       <div class="t"><b style="background:var(--red)">Taekwondo</b><ul><li>Gold medal</li><li>Black belt</li><li>Big kick</li></ul></div>
@@ -239,7 +243,7 @@ footer .btn{box-shadow:none;border-color:var(--paper)}
       <details><summary>Is this in the App Store or Google Play?</summary><p>Not right now. It is a web app, so you add it straight from the browser to the home screen. It looks and opens like a regular app and updates by itself.</p></details>
       <details><summary>What ages is it for?</summary><p>It is designed for kids around 4 to 8. The voice reads every step, so early readers can follow along on their own.</p></details>
       <details><summary>Does it need internet?</summary><p>It needs internet the first time it opens. After that, the lessons and the voice keep working offline.</p></details>
-      <details><summary>Where are the drawings saved?</summary><p>Drawings and stars are saved only on your child's tablet, inside the app. Nothing is uploaded. If you clear the browser's website data, they are erased.</p></details>
+      <details><summary>Where are the drawings saved?</summary><p>Drawings and stickers are saved only on your child's tablet, inside the app. Nothing is uploaded. If you clear the browser's website data, they are erased.</p></details>
       <details><summary>Can my child leave the app by accident?</summary><p>On iPad you can use Guided Access to lock the tablet to one app. Turn it on in Settings, then Accessibility, then Guided Access, and triple click the top button while the app is open.</p></details>
       <details><summary>Will there be more lessons?</summary><p>Yes. New lessons are added over time and show up in the app automatically.</p></details>
     </div>
