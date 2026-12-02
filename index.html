@@ -99,6 +99,10 @@ h1 span{display:inline-block;transform:rotate(-3deg)}
 .empty{font-size:22px;background:var(--paper);border:var(--line);border-radius:22px;padding:28px;margin-top:18px}
 .party{position:fixed;inset:0;background:rgba(29,27,58,.55);display:none;place-items:center;z-index:9;padding:16px;overflow:hidden}
 .party.on{display:grid}
+#askArt img{width:150px;height:150px;object-fit:cover;border-radius:18px;border:var(--line);margin:0 auto;display:block;background:#fff}
+#ask p{margin:0 0 18px;font-size:19px}
+#ask .keep{background:var(--green);color:#fff;font-size:22px;min-height:60px}
+#ask .del{background:var(--red);color:#fff;font-size:16px;flex:0 1 auto;min-width:110px}
 .party .box{background:var(--paper);border:var(--line);border-radius:30px;box-shadow:0 8px 0 var(--ink);padding:26px;text-align:center;max-width:420px;width:100%;position:relative;z-index:2}
 .party .big{width:130px;height:130px;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
 .party h3{font-size:42px;margin:6px 0 16px;line-height:1.05}
@@ -165,6 +169,15 @@ h1 span{display:inline-block;transform:rotate(-3deg)}
     <div id="partyArt"></div>
     <h3 id="partyT">Great job!</h3>
     <div class="row"><button id="pAgain">Draw another</button><button id="pArt">See my stickers</button></div>
+  </div>
+</div>
+
+<div class="party" id="ask" role="dialog" aria-modal="true" aria-labelledby="askT">
+  <div class="box">
+    <div id="askArt"></div>
+    <h3 id="askT">Delete this drawing?</h3>
+    <p>If you delete it, it is gone for good.</p>
+    <div class="row"><button id="askKeep" class="keep">Keep it</button><button id="askDel" class="del">Delete</button></div>
   </div>
 </div>
 
@@ -426,7 +439,12 @@ function gallery(){const b=$('galBody');const got=L.filter(l=>stars[l.id]).lengt
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.k;home()}});
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(b.dataset.id)});
 $('toGal').onclick=gallery;$('galBack').onclick=home;$('back').onclick=()=>{stop();home()};
-$('galBody').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){art=art.filter(a=>String(a.id)!==b.dataset.del);store.set('dwm-art',art);gallery()}});
+let delId=null;const ask=$('ask');
+function closeAsk(){ask.classList.remove('on');delId=null}
+$('galBody').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;delId=b.dataset.del;const a=art.find(x=>String(x.id)===delId);
+  $('askArt').innerHTML='';if(a){const im=document.createElement('img');im.alt='';im.src=a.img;$('askArt').appendChild(im)}ask.classList.add('on');$('askKeep').focus()});
+$('askKeep').onclick=closeAsk;ask.addEventListener('click',e=>{if(e.target===ask)closeAsk()});
+$('askDel').onclick=()=>{if(delId!==null){art=art.filter(a=>String(a.id)!==delId);store.set('dwm-art',art)}closeAsk();gallery()};
 $('mPaper').onclick=()=>setMode('paper');$('mPad').onclick=()=>setMode('pad');
 $('speak').onclick=()=>say();
 $('prev').onclick=()=>{if(step>0){step--;render(true)}};
