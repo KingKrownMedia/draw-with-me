@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Draw With Me for Parents</title>
+<meta name="description" content="Draw With Me is a free drawing app for kids. Step by step lessons, a friendly voice guide, no ads and no sign in. Here is how to add it to your child's tablet.">
+<meta property="og:title" content="Draw With Me: free drawing lessons for kids">
+<meta property="og:description" content="Step by step lessons with a friendly voice guide. Free forever, no ads, no sign in.">
+<meta property="og:image" content="https://kingkrownmedia.github.io/draw-with-me/parents/home.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffd23f">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm and trustworthy for parents, playful enough to feel like the app
+   IDEA the app's own crayon box: sunny yellow, ink outlines, flat crayon colours, sticker cards
+   PICTURE the real app on an iPad, drawn as a device with a thick ink edge
+   COLOUR sunny yellow ground for the hero, white paper below, ink navy, crayon red, green, blue, orange
+   TYPE Fredoka for headings, Nunito for reading
+   LAYOUT hero: words and button left, iPad right; phone: title, iPad, button. Then screens, features, install steps, questions */
+:root{color-scheme:light;--sun:#ffd23f;--ink:#1d1b3a;--paper:#fffdf6;--white:#fff;--red:#ef3e36;--green:#2bb673;--blue:#2b59c3;--orange:#ff8c2b;--soft:#6b6888;--line:3px solid var(--ink)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,66px)}
+h2{font-size:clamp(30px,4.2vw,44px)}
+h3{font-size:22px}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(18px,4vw)}
+.band{padding:clamp(48px,7vw,96px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 20px Fredoka,system-ui,sans-serif;text-decoration:none;background:var(--green);color:#fff;border:var(--line);border-radius:20px;padding:14px 26px;min-height:60px;box-shadow:0 5px 0 var(--ink);cursor:pointer;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.btn:focus-visible,button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.btn.alt{background:var(--white);color:var(--ink)}
+.btn svg{width:24px;height:24px}
+/* top bar */
+.top{background:var(--sun);padding-top:18px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:700 22px Fredoka,system-ui,sans-serif;text-decoration:none}
+.brand img{width:44px;height:44px;border-radius:12px;border:var(--line)}
+.bar nav{display:flex;gap:18px;flex-wrap:wrap;font-weight:800}
+.bar nav a{text-decoration:none}
+.bar nav a:hover{text-decoration:underline}
+/* hero */
+.hero{background:var(--sun);padding:clamp(28px,5vw,64px) 0 clamp(56px,7vw,96px);border-bottom:var(--line)}
+.heroGrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.lede{font-size:clamp(18px,2vw,21px);margin:18px 0 26px;max-width:34ch}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:var(--line);border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px;white-space:nowrap}
+.chip i{width:12px;height:12px;border-radius:50%;background:var(--green);border:2px solid var(--ink)}
+.ipad{background:var(--ink);border-radius:clamp(22px,3vw,36px);padding:clamp(12px,1.6vw,20px);box-shadow:12px 14px 0 rgba(29,27,58,.18);transform:rotate(1.5deg)}
+.ipad img{border-radius:clamp(10px,1.3vw,16px);width:100%;aspect-ratio:1180/820;object-fit:cover}
+/* screens */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);margin-top:36px}
+.shot{background:var(--white);border:var(--line);border-radius:26px;overflow:hidden;box-shadow:0 7px 0 var(--ink)}
+.shot img{width:100%;aspect-ratio:1180/820;object-fit:cover;border-bottom:var(--line)}
+.shot div{padding:18px 22px 22px}
+.shot h3{margin-bottom:6px}
+.intro{max-width:60ch;margin-top:12px;font-size:18px}
+/* features */
+.feat{background:var(--white);border-top:var(--line);border-bottom:var(--line)}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px}
+.f{border:var(--line);border-radius:22px;padding:22px;background:var(--paper)}
+.f svg{width:54px;height:54px;margin-bottom:12px}
+.f h3{margin-bottom:6px}
+/* lessons */
+.topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:32px}
+.t{border:var(--line);border-radius:22px;overflow:hidden;background:var(--white)}
+.t b{display:block;font:700 20px Fredoka,system-ui,sans-serif;color:#fff;padding:12px 18px;border-bottom:var(--line)}
+.t ul{margin:0;padding:14px 18px 16px 36px;font-weight:700}
+/* install */
+.install{background:var(--sun);border-top:var(--line);border-bottom:var(--line)}
+.instGrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr);gap:clamp(24px,4vw,48px);margin-top:30px;align-items:start}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{font:700 18px Fredoka,system-ui,sans-serif;color:var(--ink);background:var(--paper);border:var(--line);border-radius:999px;padding:8px 18px;min-height:48px;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start;background:var(--paper);border:var(--line);border-radius:20px;padding:16px 18px}
+.steps .n{width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;border:var(--line);display:grid;place-items:center;font:700 24px Fredoka,system-ui,sans-serif}
+.steps h3{font-size:20px;margin:4px 0 4px}
+.steps strong{overflow-wrap:anywhere}
+.ico{display:inline-flex;vertical-align:-6px;width:28px;height:28px;border:2px solid var(--ink);border-radius:8px;background:var(--white);align-items:center;justify-content:center;margin:0 2px}
+.ico svg{width:18px;height:18px}
+.note{margin-top:16px;background:var(--white);border:2px dashed var(--ink);border-radius:16px;padding:14px 18px;font-size:16px}
+.side{display:grid;gap:18px}
+.card{background:var(--paper);border:var(--line);border-radius:22px;padding:20px;box-shadow:0 6px 0 var(--ink)}
+.qr{background:#fff;border:var(--line);border-radius:14px;padding:12px;margin:12px 0 10px}
+.qr img{width:100%;aspect-ratio:1;image-rendering:pixelated}
+.copy{width:100%;margin-top:12px}
+.small{font-size:15px;color:var(--soft)}
+/* faq */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;margin-top:30px}
+details{border:var(--line);border-radius:18px;background:var(--white);padding:4px 20px}
+summary{cursor:pointer;font:700 19px Fredoka,system-ui,sans-serif;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 0 16px}
+/* footer */
+footer{background:var(--ink);color:var(--paper);padding:40px 0}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .btn{box-shadow:none;border-color:var(--paper)}
+@media(max-width:900px){.heroGrid,.instGrid{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.side{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.split,.faq,.fgrid,.side{grid-template-columns:minmax(0,1fr)}.bar nav{display:none}.ipad{transform:none}.btn{width:100%}.lede{max-width:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#"><img src="icon-192.png" alt="">Draw With Me</a>
+    <nav aria-label="Page sections"><a href="#see">See it</a><a href="#lessons">Lessons</a><a href="#install">Add it to a tablet</a><a href="#questions">Questions</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap heroGrid">
+    <div>
+      <h1>Drawing lessons your kid can follow on their own</h1>
+      <p class="lede">A friendly voice walks your child through each drawing, one line at a time. They draw on paper or right on the tablet. Free forever, with no ads and no sign in.</p>
+      <div class="ctas">
+        <a class="btn" href="#install">How to add it to a tablet</a>
+        <a class="btn alt" href="https://kingkrownmedia.github.io/draw-with-me/">Open the app</a>
+      </div>
+      <div class="chips"><span class="chip"><i></i>100% free</span><span class="chip"><i></i>No ads</span><span class="chip"><i></i>No accounts</span><span class="chip"><i></i>Ages 4 to 8</span></div>
+    </div>
+    <div class="ipad"><img src="home.jpg" alt="The Draw With Me home screen showing twelve lesson cards: soccer ball, trophy, goal, cat, fish, lion, gold medal, black belt, big kick, car, rocket and airplane" width="1400" height="973"></div>
+  </div>
+</section>
+
+<section class="band" id="see">
+  <div class="wrap">
+    <h2>See how it works</h2>
+    <p class="intro">Each lesson breaks a drawing into small steps. The new lines show in red, a cheerful voice reads the step out loud, and your child taps Next when they are ready.</p>
+    <div class="split">
+      <figure class="shot" style="margin:0"><img src="lesson.jpg" alt="A lion lesson: the step shows two red ears on the left, and the child's own drawing on the right with a trace outline" loading="lazy" width="1400" height="973"><div><h3>Draw on the tablet</h3><p>A drawing pad sits right next to the lesson, with crayon colours, thin and fat lines, an eraser, undo, and a faint outline to trace over.</p></div></figure>
+      <figure class="shot" style="margin:0"><img src="paper.jpg" alt="Paper mode: the lion lesson shown large with a reminder to grab a pencil and paper" loading="lazy" width="1400" height="973"><div><h3>Or draw on real paper</h3><p>Switch to Paper mode and the lesson fills the screen. Your child copies each step with a pencil, just like a real art class.</p></div></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band feat">
+  <div class="wrap">
+    <h2>Made for little hands</h2>
+    <div class="fgrid">
+      <div class="f"><svg viewBox="0 0 54 54"><rect x="3" y="3" width="48" height="48" rx="14" fill="#2b59c3" stroke="#1d1b3a" stroke-width="3"/><path d="M16 23v8h6l8 7V16l-8 7z" fill="#fff" stroke="#1d1b3a" stroke-width="2.5" stroke-linejoin="round"/><path d="M35 21a8 8 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><h3>A voice that guides</h3><p>Every step is read out loud by a warm, upbeat voice, so kids who are still learning to read can follow along.</p></div>
+      <div class="f"><svg viewBox="0 0 54 54"><rect x="3" y="3" width="48" height="48" rx="14" fill="#2bb673" stroke="#1d1b3a" stroke-width="3"/><path d="M27 13l4 9 10 1-7.5 6.5L36 40l-9-5.5L18 40l2.5-10.5L13 23l10-1z" fill="#ffd23f" stroke="#1d1b3a" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Stars and cheers</h3><p>Finishing a drawing earns a star, confetti and a cheer. Drawings made on the tablet are saved to a My art gallery.</p></div>
+      <div class="f"><svg viewBox="0 0 54 54"><rect x="3" y="3" width="48" height="48" rx="14" fill="#ef3e36" stroke="#1d1b3a" stroke-width="3"/><rect x="16" y="24" width="22" height="16" rx="3" fill="#fff" stroke="#1d1b3a" stroke-width="2.5"/><path d="M20 24v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#1d1b3a" stroke-width="2.5"/></svg><h3>Safe and private</h3><p>No ads, no in app purchases, no chat and no accounts. Drawings and stars stay on your child's device.</p></div>
+      <div class="f"><svg viewBox="0 0 54 54"><rect x="3" y="3" width="48" height="48" rx="14" fill="#ff8c2b" stroke="#1d1b3a" stroke-width="3"/><path d="M14 30a13 13 0 0 1 26 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M20 30a7 7 0 0 1 14 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="27" cy="31" r="3" fill="#fff"/><path d="M13 41L41 13" stroke="#1d1b3a" stroke-width="3" stroke-linecap="round"/></svg><h3>Works offline</h3><p>After the first visit the app keeps working without internet, so it is great for car rides and waiting rooms.</p></div>
+      <div class="f"><svg viewBox="0 0 54 54"><rect x="3" y="3" width="48" height="48" rx="14" fill="#ffd23f" stroke="#1d1b3a" stroke-width="3"/><rect x="14" y="12" width="26" height="30" rx="4" fill="#fff" stroke="#1d1b3a" stroke-width="2.5"/><circle cx="27" cy="37" r="1.8" fill="#1d1b3a"/></svg><h3>Big and simple</h3><p>Large buttons, very few words and nothing to get lost in. Built for kids around 4 to 8.</p></div>
+      <div class="f"><svg viewBox="0 0 54 54"><rect x="3" y="3" width="48" height="48" rx="14" fill="#8a4fd8" stroke="#1d1b3a" stroke-width="3"/><path d="M17 27a10 10 0 0 1 17-7l3 3M37 27a10 10 0 0 1-17 7l-3-3" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M37 16v7h-7M17 38v-7h7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Always up to date</h3><p>New lessons show up on their own. There is nothing to update or reinstall.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="lessons">
+  <div class="wrap">
+    <h2>12 lessons to start, with more on the way</h2>
+    <div class="topics">
+      <div class="t"><b style="background:var(--green)">Soccer and sports</b><ul><li>Soccer ball</li><li>Trophy</li><li>Goal</li></ul></div>
+      <div class="t"><b style="background:var(--orange)">Animals</b><ul><li>Cat</li><li>Fish</li><li>Lion</li></ul></div>
+      <div class="t"><b style="background:var(--red)">Taekwondo</b><ul><li>Gold medal</li><li>Black belt</li><li>Big kick</li></ul></div>
+      <div class="t"><b style="background:var(--blue)">Things that go</b><ul><li>Car</li><li>Rocket</li><li>Airplane</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band install" id="install">
+  <div class="wrap">
+    <h2>Add it to your child's tablet</h2>
+    <p class="intro">It takes about a minute. Once added, Draw With Me gets its own icon on the home screen and opens full screen, just like an app from the store.</p>
+    <div class="instGrid">
+      <div>
+        <div class="tabs" role="tablist" aria-label="Choose your device">
+          <button role="tab" id="t-ios" aria-selected="true" aria-controls="p-ios">iPad or iPhone</button>
+          <button role="tab" id="t-and" aria-selected="false" aria-controls="p-and">Android tablet</button>
+          <button role="tab" id="t-pc" aria-selected="false" aria-controls="p-pc">Computer</button>
+        </div>
+
+        <div role="tabpanel" id="p-ios" aria-labelledby="t-ios">
+          <ol class="steps">
+            <li><span class="n">1</span><div><h3>Open the link in Safari</h3><p>On the tablet, open <strong>kingkrownmedia.github.io/draw-with-me</strong> in Safari, or scan the QR code with the camera.</p></div></li>
+            <li><span class="n">2</span><div><h3>Tap the Share button</h3><p>Tap <span class="ico" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 2v10M5.5 5.5L9 2l3.5 3.5M4 8.5V15h10V8.5" fill="none" stroke="#1d1b3a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Share. On iPad it is at the top of the screen, on iPhone at the bottom.</p></div></li>
+            <li><span class="n">3</span><div><h3>Choose Add to Home Screen</h3><p>Scroll down the list and tap <strong>Add to Home Screen</strong> <span class="ico" aria-hidden="true"><svg viewBox="0 0 18 18"><rect x="2.5" y="2.5" width="13" height="13" rx="3" fill="none" stroke="#1d1b3a" stroke-width="1.8"/><path d="M9 6v6M6 9h6" stroke="#1d1b3a" stroke-width="1.8" stroke-linecap="round"/></svg></span>, then tap <strong>Add</strong>.</p></div></li>
+            <li><span class="n">4</span><div><h3>Open it from the home screen</h3><p>Look for the yellow pencil icon. Tap a lesson and turn the volume up so your child can hear the voice.</p></div></li>
+          </ol>
+          <p class="note"><strong>Opened the link from Instagram, Facebook or WhatsApp?</strong> Those apps hide the Add to Home Screen option. Tap the three dots or the compass icon and choose <strong>Open in Safari</strong> first.</p>
+        </div>
+
+        <div role="tabpanel" id="p-and" aria-labelledby="t-and" hidden>
+          <ol class="steps">
+            <li><span class="n">1</span><div><h3>Open the link in Chrome</h3><p>On the tablet, open <strong>kingkrownmedia.github.io/draw-with-me</strong> in Chrome, or scan the QR code with the camera.</p></div></li>
+            <li><span class="n">2</span><div><h3>Tap the menu</h3><p>Tap the <span class="ico" aria-hidden="true"><svg viewBox="0 0 18 18"><circle cx="9" cy="4" r="1.6" fill="#1d1b3a"/><circle cx="9" cy="9" r="1.6" fill="#1d1b3a"/><circle cx="9" cy="14" r="1.6" fill="#1d1b3a"/></svg></span> three dots in the top corner.</p></div></li>
+            <li><span class="n">3</span><div><h3>Choose Add to Home screen</h3><p>Tap <strong>Add to Home screen</strong> or <strong>Install app</strong>, then tap <strong>Install</strong> or <strong>Add</strong>.</p></div></li>
+            <li><span class="n">4</span><div><h3>Open it from the home screen</h3><p>Look for the yellow pencil icon. Tap a lesson and turn the volume up so your child can hear the voice.</p></div></li>
+          </ol>
+        </div>
+
+        <div role="tabpanel" id="p-pc" aria-labelledby="t-pc" hidden>
+          <ol class="steps">
+            <li><span class="n">1</span><div><h3>Open the link</h3><p>Go to <strong>kingkrownmedia.github.io/draw-with-me</strong> in any web browser.</p></div></li>
+            <li><span class="n">2</span><div><h3>Draw with the mouse or on paper</h3><p>Use Paper mode for pencil and paper drawing, or draw on the screen with a mouse or touch screen.</p></div></li>
+            <li><span class="n">3</span><div><h3>Save it for later</h3><p>Bookmark the page. In Chrome or Edge you can also click the install icon in the address bar to give it its own window.</p></div></li>
+          </ol>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="card">
+          <h3>Scan with the tablet</h3>
+          <div class="qr"><img src="qr.svg" alt="QR code that opens Draw With Me" width="300" height="300"></div>
+          <p class="small">Point the tablet's camera at this code, then tap the link that pops up.</p>
+        </div>
+        <div class="card">
+          <h3>Share with another parent</h3>
+          <p class="small" style="margin-top:6px">Copy the link to this page and send it by text or email.</p>
+          <button class="btn alt copy" id="copy" type="button">Copy page link</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="questions">
+  <div class="wrap">
+    <h2>Questions parents ask</h2>
+    <div class="faq">
+      <details><summary>Is it really free?</summary><p>Yes. Draw With Me is free forever. There are no ads, no in app purchases and no subscriptions.</p></details>
+      <details><summary>Does my child need an account?</summary><p>No. There is nothing to sign up for and no email or password. Your child just taps the icon and starts drawing.</p></details>
+      <details><summary>Is this in the App Store or Google Play?</summary><p>Not right now. It is a web app, so you add it straight from the browser to the home screen. It looks and opens like a regular app and updates by itself.</p></details>
+      <details><summary>What ages is it for?</summary><p>It is designed for kids around 4 to 8. The voice reads every step, so early readers can follow along on their own.</p></details>
+      <details><summary>Does it need internet?</summary><p>It needs internet the first time it opens. After that, the lessons and the voice keep working offline.</p></details>
+      <details><summary>Where are the drawings saved?</summary><p>Drawings and stars are saved only on your child's tablet, inside the app. Nothing is uploaded. If you clear the browser's website data, they are erased.</p></details>
+      <details><summary>Can my child leave the app by accident?</summary><p>On iPad you can use Guided Access to lock the tablet to one app. Turn it on in Settings, then Accessibility, then Guided Access, and triple click the top button while the app is open.</p></details>
+      <details><summary>Will there be more lessons?</summary><p>Yes. New lessons are added over time and show up in the app automatically.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><div class="brand" style="color:var(--paper)"><img src="icon-192.png" alt="" style="border-color:var(--paper)">Draw With Me</div><p class="small" style="color:#c9c6e0;margin-top:8px">Made with love by Keron Brown in Toronto. Free for every kid, forever.</p></div>
+    <a class="btn" href="https://kingkrownmedia.github.io/draw-with-me/">Open the app</a>
+  </div>
+</footer>
+
+<script>
+{
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(id){for(const t of tabs){const on=t.id===id;t.setAttribute('aria-selected',on);document.getElementById(t.getAttribute('aria-controls')).hidden=!on}}
+for(const t of tabs)t.addEventListener('click',()=>pick(t.id));
+document.querySelector('[role=tablist]').addEventListener('keydown',e=>{const i=tabs.findIndex(t=>t.getAttribute('aria-selected')==='true');if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];pick(n.id);n.focus()}});
+const ua=navigator.userAgent||'';
+if(/Android/i.test(ua))pick('t-and');
+else if(!/iPad|iPhone|iPod/.test(ua)&&!(navigator.maxTouchPoints>1&&/Macintosh/.test(ua))&&/Windows|Macintosh|Linux|CrOS/.test(ua))pick('t-pc');
+const btn=document.getElementById('copy');
+btn.addEventListener('click',async()=>{const url='https://kingkrownmedia.github.io/draw-with-me/parents/';try{await navigator.clipboard.writeText(url);btn.textContent='Link copied!'}catch(e){btn.textContent=url}setTimeout(()=>btn.textContent='Copy page link',2500)});
+}
+</script>
+</body>
+</html>
