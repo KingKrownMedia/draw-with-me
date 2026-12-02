@@ -463,7 +463,13 @@ const cv=$('cv'),ctx=cv.getContext('2d');let S=1;
 function sizePad(){const r=$('pad').getBoundingClientRect();if(!r.width)return;S=r.width;const d=window.devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);redraw()}
 function seg(c,st,k,size){c.globalCompositeOperation=st.e?'destination-out':'source-over';c.strokeStyle=st.c;c.lineWidth=st.w*size;c.lineCap=c.lineJoin='round';const p=st.pts;c.beginPath();
   if(k===0){c.moveTo(p[0][0]*size,p[0][1]*size);c.lineTo(p[0][0]*size+.01,p[0][1]*size)}else{c.moveTo(p[k-1][0]*size,p[k-1][1]*size);c.lineTo(p[k][0]*size,p[k][1]*size)}c.stroke()}
-function paint(c,list,size){for(const st of list){if(st.img){c.globalCompositeOperation='destination-over';c.drawImage(st.img,0,0,size,size);continue}for(let k=0;k<st.pts.length;k++)seg(c,st,k,size)}c.globalCompositeOperation='source-over'}
+function paint(c,list,size){
+  // colour fills live on their own layer under the crayon lines; a newer fill replaces an older one in the same space
+  let f=null;if(list.some(st=>st.img)){const fc=document.createElement('canvas');fc.width=c.canvas.width;fc.height=c.canvas.height;f=fc.getContext('2d');f.setTransform(c.getTransform())}
+  for(const st of list){if(st.img){f.globalCompositeOperation='source-over';f.drawImage(st.img,0,0,size,size);continue}
+    for(let k=0;k<st.pts.length;k++){seg(c,st,k,size);if(f&&st.e)seg(f,st,k,size)}}
+  if(f){c.save();c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='destination-over';c.drawImage(f.canvas,0,0);c.restore()}
+  c.globalCompositeOperation='source-over'}
 let outline={key:'',img:null,ready:null};
 function outlineFor(){const n=cur.steps.length,k=cur.id+':'+step;if(outline.key===k)return outline.ready;
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="600" height="600">${full(cur,isLast()?n:step+1,'#000',4)}</svg>`;
@@ -471,11 +477,11 @@ function outlineFor(){const n=cur.steps.length,k=cur.id+':'+step;if(outline.key=
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);return outline.ready}
 async function doFill(p){const img=await outlineFor();const W=cv.width,H=cv.height;if(!W)return;
   const cmp=document.createElement('canvas');cmp.width=W;cmp.height=H;const x=cmp.getContext('2d',{willReadFrequently:true});
-  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(cv,0,0);if(img)x.drawImage(img,0,0,W,H);
-  const D=x.getImageData(0,0,W,H).data;const sx=Math.floor(p[0]*W),sy=Math.floor(p[1]*H);if(sx<0||sy<0||sx>=W||sy>=H)return;
-  const i0=(sy*W+sx)*4,tr=D[i0],tg=D[i0+1],tb=D[i0+2];if(tr+tg+tb<200)return;
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(cv,0,0);const D=x.getImageData(0,0,W,H).data;
+  const oc=document.createElement('canvas');oc.width=W;oc.height=H;const ox=oc.getContext('2d',{willReadFrequently:true});if(img)ox.drawImage(img,0,0,W,H);const OD=ox.getImageData(0,0,W,H).data;const sx=Math.floor(p[0]*W),sy=Math.floor(p[1]*H);if(sx<0||sy<0||sx>=W||sy>=H)return;
+  const i0=(sy*W+sx)*4,tr=D[i0],tg=D[i0+1],tb=D[i0+2];if(OD[i0+3]>110)return;
   const seen=new Uint8Array(W*H),st=[sy*W+sx];seen[sy*W+sx]=1;let cnt=0;
-  const ok=j=>{const q=j*4;return Math.abs(D[q]-tr)+Math.abs(D[q+1]-tg)+Math.abs(D[q+2]-tb)<90};
+  const ok=j=>{const q=j*4;return OD[q+3]<110&&Math.abs(D[q]-tr)+Math.abs(D[q+1]-tg)+Math.abs(D[q+2]-tb)<90};
   while(st.length){const j=st.pop();cnt++;const xx=j%W,yy=(j-xx)/W;
     if(xx>0&&!seen[j-1]&&ok(j-1)){seen[j-1]=1;st.push(j-1)}if(xx<W-1&&!seen[j+1]&&ok(j+1)){seen[j+1]=1;st.push(j+1)}
     if(yy>0&&!seen[j-W]&&ok(j-W)){seen[j-W]=1;st.push(j-W)}if(yy<H-1&&!seen[j+W]&&ok(j+W)){seen[j+W]=1;st.push(j+W)}}
@@ -484,7 +490,7 @@ async function doFill(p){const img=await outlineFor();const W=cv.width,H=cv.heig
   for(let j=0;j<W*H;j++)if(seen[j]){const q=j*4;id.data[q]=r;id.data[q+1]=g;id.data[q+2]=b;id.data[q+3]=255}
   mc.putImageData(id,0,0);const m2=document.createElement('canvas');m2.width=W;m2.height=H;const m2c=m2.getContext('2d');
   for(const[dx,dy]of[[0,0],[2,0],[-2,0],[0,2],[0,-2]])m2c.drawImage(m,dx,dy);
-  SFX.fill();const act={img:m2};strokes.push(act);ctx.globalCompositeOperation='destination-over';ctx.drawImage(m2,0,0,S,S);ctx.globalCompositeOperation='source-over'}
+  SFX.fill();strokes.push({img:m2});redraw()}
 function redraw(){ctx.clearRect(0,0,S,S);paint(ctx,strokes,S)}
 const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
 cv.addEventListener('pointerdown',e=>{e.preventDefault();if(tool.fill){doFill(pt(e));return}scribbleStart();try{cv.setPointerCapture(e.pointerId)}catch(_){}live={c:tool.c,w:tool.e?.06:tool.w,e:tool.e,pts:[pt(e)],id:e.pointerId};strokes.push(live);seg(ctx,live,0,S)});
