@@ -352,6 +352,38 @@ const L=[
  ['Add little windows.',[f(C(76,105,4)+C(92,105,4)+C(108,105,4)+C(150,105,5))]]]}
 ];
 L.forEach(l=>l.steps.push(['Now color it in with your favorite colors!',[]]));
+const PAINT={
+ sun:[[0,0,'#ffcf3a']],
+ robot:[[0,0,'#a9c4d6'],[1,0,'#ef3e36'],[2,0,'#7fd8ff'],[3,0,'#ffffff']],
+ pizza:[[0,0,'#ffd46b'],{d:'M38,50Q48,32 60,46Q72,32 84,46Q96,32 108,46Q120,32 132,46Q144,32 162,50Z',c:'#d9963b'},[2,0,'#d63b2f']],
+ starf:[[0,0,'#ffcf3a']],
+ heartbug:[[0,0,'#ff6f8f'],[2,0,'#1d1b3a']],
+ house:[[1,0,'#d6493b'],[0,0,'#ffe2a8'],{d:'M88,170V130H112V170Z',c:'#8a5a3b'},[3,0,'#9fdcff']],
+ tree:[{d:'M90,150V174H110V150Z',c:'#8a5a3b'},[0,0,'#2fa35a'],[2,0,'#ffcf3a'],[3,0,'#ef3e36']],
+ snowman:[[0,0,'#e3f1ff'],[1,0,'#e3f1ff'],{d:'M84,56V30H116V56Z',c:'#3b3858'},{d:'M76,56H124',c:'#3b3858',w:9},{d:'M100,86L122,92L100,95Z',c:'#ff8c2b'}],
+ gift:[[0,0,'#2b9be0'],{d:'M90,80H110V170H90Z',c:'#ef3e36'},[2,0,'#ef3e36']],
+ cane:[[0,0,'#ffffff'],{clip:0,d:'M74,162L90,150M74,138L90,126M74,114L90,102M74,90L90,78M76,58L92,66M98,24L104,40M124,24L118,40M140,34L130,46',c:'#ef3e36',w:11}],
+ ginger:[[1,0,'#c97a3d'],[0,0,'#c97a3d'],{d:'M91,56Q100,63 109,56',c:'#ffffff',w:4}],
+ ball:[[0,0,'#ffffff']],
+ trophy:[[0,0,'#ffc93c'],{d:'M93,120H107V142H93Z',c:'#ffc93c'},[3,0,'#b5651d'],[4,0,'#fff3a0']],
+ goal:[{d:'M25,55H175V150H25Z',c:'#eaf6ff'},{d:'M25,150H175V180H25Z',c:'#5cc46a'},[4,0,'#ffffff']],
+ cat:[{d:'M65,68L60,34L87,57ZM135,68L140,34L113,57Z',c:'#ffb24d'},[0,0,'#ffb24d'],[3,0,'#ff7aa2']],
+ fish:[[1,0,'#ff8c2b'],{d:'M76,80Q90,52 110,77ZM84,122Q95,142 108,123Z',c:'#ff8c2b'},[0,0,'#3fb6e8']],
+ lion:[[1,0,'#e07a1f'],[2,0,'#f2b04a'],[0,0,'#f7c65a'],[4,0,'#6b3b1a']],
+ medal:[[0,0,'#2b59c3'],[1,0,'#ffc93c'],[2,0,'#ffdf7a'],[3,0,'#ffffff']],
+ belt:[[2,0,'#3b3858'],[3,0,'#3b3858'],[0,0,'#3b3858'],[1,0,'#3b3858']],
+ kick:[[0,0,'#f2c79a'],{d:'M68,63L82,115',c:'#cfe3fb',w:18},{d:'M82,115L70,172M82,115L152,86',c:'#cfe3fb',w:15},{d:'M72,80L42,96M72,80L104,68',c:'#cfe3fb',w:13},{d:'M70,98L82,94',c:'#ef3e36',w:8}],
+ car:[[0,0,'#ef3e36'],[1,0,'#9fdcff'],[2,0,'#3b3858'],[3,0,'#c9c6dc']],
+ rocket:[{d:'M78,130Q100,192 122,130Z',c:'#ff8c2b'},{d:'M71,102L44,146L71,132ZM129,102L156,146L129,132Z',c:'#ef3e36'},[0,0,'#e8eef5'],[1,0,'#7fd8ff']],
+ plane:[{d:'M95,92L118,48H134L126,92ZM95,120L118,164H134L126,120ZM40,94L30,64H44L62,92Z',c:'#2b59c3'},[0,0,'#e8eef5']]
+};
+const KINDC={sun:'#ffcf3a',balloon:'#ff6f8f',apple:'#ef3e36',ball:'#4aa8ff',cookie:'#d9a05b',bubble:'#bfe9ff'};
+NUMS.forEach((l,n)=>{PAINT[l.id]=[{d:DIG[n],c:'#d6c4f7',w:16},n?[1,0,KINDC[NITEM[n]]]:[1,0,'#e3f1ff']]});
+function colorArt(l){const P=PAINT[l.id];if(!P)return '';const D=(st,e)=>l.steps[st][1][e].d;
+  return P.map(p=>{if(Array.isArray(p))return `<path d="${D(p[0],p[1])}" fill="${p[2]}" fill-rule="evenodd"/>`;
+    if(p.clip!==undefined){const id='cl'+l.id+Math.random().toString(36).slice(2,7);return `<clipPath id="${id}"><path d="${D(p.clip,0)}"/></clipPath><path clip-path="url(#${id})" d="${p.d}" fill="none" stroke="${p.c}" stroke-width="${p.w}" stroke-linecap="butt"/>`}
+    return p.w?`<path d="${p.d}" fill="none" stroke="${p.c}" stroke-width="${p.w}" stroke-linecap="round" stroke-linejoin="round"/>`:`<path d="${p.d}" fill="${p.c}"/>`}).join('')}
+
 
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 let stars=store.get('dwm-stars',{}),art=store.get('dwm-art',[]),mode=store.get('dwm-mode','pad'),cat='all',cur=null,step=0;
@@ -367,7 +399,7 @@ function home(){
   $('starCount').textContent=total();
   $('cats').innerHTML=CATS.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===cat}">${n}</button>`).join('');
   const card=l=>`<button class="card" data-id="${l.id}" style="background:${BG[l.cat]}">
-    <svg class="art" viewBox="-14 -14 228 228"><circle cx="100" cy="100" r="104" fill="#fffdf6" opacity=".95"/>${full(l,l.steps.length,INK,5)}</svg>
+    <svg class="art" viewBox="-14 -14 228 228"><circle cx="100" cy="100" r="104" fill="#fffdf6" opacity=".95"/>${colorArt(l)}${full(l,l.steps.length,INK,5)}</svg>
     <span class="nm"><span>${l.name}<br><small>${l.steps.length} steps</small></span>${stars[l.id]?'<svg class="starico" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z"/></svg>':''}</span></button>`;
   if(cat==='all'){
     $('grid').innerHTML='';
@@ -408,7 +440,7 @@ function render(speak){
   const n=cur.steps.length,last=step===n-1,add=cur.steps[step][1],txt=stepText();
   if(last&&mode==='pad'&&!tool.fill){tool.fill=true;tool.e=false;tools()}
   $('ink').innerHTML=last&&mode==='pad'?full(cur,n,INK,4):'';outlineFor();
-  $('guide').innerHTML=last?full(cur,n,INK,5):full(cur,step,SOFT,5)+els(add,RED,RED,6,true);
+  $('guide').innerHTML=last?colorArt(cur)+full(cur,n,INK,5):full(cur,step,SOFT,5)+els(add,RED,RED,6,true);
   $('trace').innerHTML=trace&&!last?`<g opacity=".2">${full(cur,step+1,INK,3)}</g>`:'';
   $('dots').innerHTML=cur.steps.map((_,i)=>`<i class="${i<step?'done':i===step?'cur':''}"></i>`).join('');
   $('stepText').textContent=txt;
@@ -464,7 +496,7 @@ function saveArt(){if(mode!=='pad'||!strokes.length)return;const o=document.crea
   const t=document.createElement('canvas');t.width=t.height=420;paint(t.getContext('2d'),strokes,420);c.fillStyle='#fff';c.fillRect(0,0,420,420);c.drawImage(t,0,0);if(strokes.some(s=>s.img)&&outline.img)c.drawImage(outline.img,0,0,420,420);
   art.unshift({id:Date.now(),name:cur.name,img:o.toDataURL('image/jpeg',.8)});art=art.slice(0,24);while(!store.set('dwm-art',art)&&art.length>1)art.pop()}
 
-const stickerSvg=l=>`<svg viewBox="-2 -2 204 204">${full(l,l.steps.length,INK,6)}</svg>`;
+const stickerSvg=l=>`<svg viewBox="-2 -2 204 204">${colorArt(l)}${full(l,l.steps.length,INK,6)}</svg>`;
 function party(){const first=!stars[cur.id];stars[cur.id]=(stars[cur.id]||0)+1;store.set('dwm-stars',stars);saveArt();const p=$('party');p.querySelectorAll('.cf').forEach(x=>x.remove());
   for(let i=0;i<50;i++){const d=document.createElement('i');d.className='cf';d.style.left=Math.random()*100+'%';d.style.background=COLORS[i%COLORS.length];d.style.animationDuration=1.6+Math.random()*1.8+'s';d.style.animationDelay=Math.random()*.5+'s';p.appendChild(d)}
   $('partyArt').innerHTML=`<div class="newstk" style="border-color:${BG[cur.cat]}">${stickerSvg(cur)}</div>`;
