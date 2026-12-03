@@ -228,6 +228,260 @@ const NUMS=Array.from({length:11},(_,n)=>({id:'num'+n,cat:'num',name:'Number '+n
  n===0?['Zero cookies! Draw an empty plate.',[s('M55,165a45,14 0 1,0 90,0a45,14 0 1,0 -90,0M72,165a28,7 0 1,0 56,0a28,7 0 1,0 -56,0')]]
       :['Now draw '+n+' '+PLUR[NITEM[n]]+'. Count them!',items(NITEM[n],n)]]}));
 
+const PETALS=(x,y,R,n,r)=>{let d='';for(let i=0;i<=n;i++){const a=-Math.PI/2+i*2*Math.PI/n,px=(x+R*Math.cos(a)).toFixed(1),py=(y+R*Math.sin(a)).toFixed(1);d+=i?`A${r},${r} 0 1,1 ${px},${py}`:`M${px},${py}`}return d};
+const SNOWV=(()=>{let d='';for(let i=0;i<8;i++){const a=i*Math.PI/4,px=100+48*Math.cos(a),py=100+48*Math.sin(a);for(const k of[-.75,.75]){d+=`M${px.toFixed(1)},${py.toFixed(1)}L${(px+18*Math.cos(a+k)).toFixed(1)},${(py+18*Math.sin(a+k)).toFixed(1)}`}}return d})();
+const STITCH=(()=>{let d='';for(const t of[.18,.34,.5,.66,.82]){const x=58+52*t*(1-t),y=48+104*t;d+=`M${(x-7).toFixed(1)},${(y-4).toFixed(1)}L${(x+5).toFixed(1)},${(y+3).toFixed(1)}M${(200-x+7).toFixed(1)},${(y-4).toFixed(1)}L${(200-x-5).toFixed(1)},${(y+3).toFixed(1)}`}return d})();
+const MORE=[
+// Shapes
+{id:'icecream',cat:'shape',name:'Ice cream',steps:[
+ ['Draw a triangle pointing down.',[s('M62,92H138L100,180Z')]],
+ ['Add a round scoop on top.',[s('M62,92Q50,40 100,36Q150,40 138,92')]],
+ ['Draw crisscross lines on the cone.',[s('M82,92L104,160M118,92L96,160M76,115H124M86,140H114')]],
+ ['Put a cherry on top.',[s(C(100,28,9)+'M100,19Q104,8 114,6')]]]},
+{id:'owl',cat:'shape',name:'Circle owl',steps:[
+ ['Draw a big oval for the body.',[s('M100,40Q156,40 156,112Q156,176 100,176Q44,176 44,112Q44,40 100,40Z')]],
+ ['Add two pointy ear tufts.',[s('M62,58L54,26L84,46M138,58L146,26L116,46')]],
+ ['Draw two big round eyes.',[s(C(80,88,18)+C(120,88,18)),f(C(80,88,7)+C(120,88,7))]],
+ ['Add a little beak.',[s('M93,106L100,122L107,106Z')]],
+ ['Draw a round tummy.',[s('M70,166Q70,130 100,128Q130,130 130,166'),s('M88,144l6,6l6,-6M100,156l6,6l6,-6')]]]},
+{id:'bfly',cat:'shape',name:'Butterfly',steps:[
+ ['Draw a long oval body.',[s('M100,60Q110,60 110,100Q110,150 100,150Q90,150 90,100Q90,60 100,60Z')]],
+ ['Add two big top wings.',[s('M92,88Q60,26 32,50Q18,82 92,106M108,88Q140,26 168,50Q182,82 108,106')]],
+ ['Add two small bottom wings.',[s('M92,112Q50,110 48,140Q54,168 94,132M108,112Q150,110 152,140Q146,168 106,132')]],
+ ['Draw two antennas.',[s('M96,62Q88,40 78,32M104,62Q112,40 122,32'),f(C(78,32,4)+C(122,32,4))]],
+ ['Add circles on the wings.',[s(C(56,66,9)+C(144,66,9)+C(70,138,7)+C(130,138,7))]]]},
+{id:'flower',cat:'shape',name:'Happy flower',steps:[
+ ['Draw a circle in the middle.',[s(C(100,74,22))]],
+ ['Draw round petals all around.',[s(PETALS(100,74,22,8,10))]],
+ ['Draw a long stem.',[s('M100,128V184')]],
+ ['Add two leaves.',[s('M100,166Q72,142 60,154Q72,172 100,166M100,154Q128,130 140,142Q128,160 100,154')]],
+ ['Give it a happy face.',[f(C(92,70,3.5)+C(108,70,3.5)),s('M91,80Q100,88 109,80')]]]},
+// Christmas
+{id:'stocking',cat:'xmas',name:'Stocking',steps:[
+ ['Draw a fluffy cuff at the top.',[s('M66,28H134V56H66Z')]],
+ ['Draw the sock shape down to the toe.',[s('M72,56V128Q72,148 58,158Q38,172 52,186Q68,196 98,176L128,154V56')]],
+ ['Add a heel and a toe patch.',[s('M128,128Q110,132 112,156M66,154Q80,168 72,190')]],
+ ['Draw a star on it.',[s(STAR(100,92,15,6))]]]},
+{id:'santahat',cat:'xmas',name:'Santa hat',steps:[
+ ['Draw a floppy hat shape.',[s('M52,140Q64,62 116,42Q152,34 162,92L148,140Z')]],
+ ['Draw a fluffy band at the bottom.',[s('M38,140H164V166H38Z')]],
+ ['Add a pom pom on the tip.',[s(C(162,104,13))]]]},
+{id:'bell',cat:'xmas',name:'Jingle bell',steps:[
+ ['Draw a bell shape.',[s('M100,42Q64,42 62,96Q60,130 44,144H156Q140,130 138,96Q136,42 100,42Z')]],
+ ['Draw the clapper at the bottom.',[s(C(100,154,10))]],
+ ['Add a bow on top.',[s('M100,42Q76,16 72,32Q74,46 100,42Q124,16 128,32Q126,46 100,42')]],
+ ['Draw a stripe across.',[s('M62,108Q100,118 138,108')]]]},
+{id:'reindeer',cat:'xmas',name:'Reindeer',steps:[
+ ['Draw a big oval for the head.',[s('M100,58Q140,58 140,110Q140,170 100,170Q60,170 60,110Q60,58 100,58Z')]],
+ ['Add two ears.',[s('M64,84Q38,74 34,90Q48,102 64,98M136,84Q162,74 166,90Q152,102 136,98')]],
+ ['Draw the antlers.',[s('M82,62Q72,32 56,22M70,40L52,42M76,50Q62,52 58,62M118,62Q128,32 144,22M130,40L148,42M124,50Q138,52 142,62')]],
+ ['Add eyes and a big red nose.',[f(C(86,106,5)+C(114,106,5)),s(C(100,146,12))]]]},
+{id:'snowflake',cat:'xmas',name:'Snowflake',steps:[
+ ['Draw a plus sign.',[s('M100,28V172M28,100H172')]],
+ ['Draw an X across it.',[s('M49,49L151,151M151,49L49,151')]],
+ ['Add little V shapes on each line.',[s(SNOWV)]],
+ ['Put a circle in the middle.',[s(C(100,100,12))]]]},
+// Sports
+{id:'bball',cat:'sport',name:'Basketball',steps:[
+ ['Draw a big circle.',[s(C(100,100,68))]],
+ ['Draw a line across and a line down.',[s('M32,100H168M100,32V168')]],
+ ['Add two curvy lines on the sides.',[s('M52,52Q82,100 52,148M148,52Q118,100 148,148')]]]},
+{id:'hoop',cat:'sport',name:'Basketball hoop',steps:[
+ ['Draw a big backboard.',[s('M40,22H160V98H40Z')]],
+ ['Draw a small square on it.',[s('M80,50H120V82H80Z')]],
+ ['Add the round hoop.',[s('M66,98a34,8 0 1,0 68,0a34,8 0 1,0 -68,0')]],
+ ['Draw the net hanging down.',[s('M66,98L80,150M134,98L120,150M80,150H120M86,105L95,150M114,105L105,150')]],
+ ['Add a ball flying in!',[s(C(162,150,16)+'M146,150H178M162,134Q154,150 162,166')]]]},
+{id:'baseball',cat:'sport',name:'Baseball',steps:[
+ ['Draw a big circle.',[s(C(100,100,66))]],
+ ['Draw a curve on each side.',[s('M58,48Q84,100 58,152M142,48Q116,100 142,152')]],
+ ['Add little stitches.',[s(STITCH)]]]},
+{id:'football',cat:'sport',name:'Football',steps:[
+ ['Draw a lemon shape.',[s('M28,100Q100,28 172,100Q100,172 28,100Z')]],
+ ['Draw a line across the middle.',[s('M72,100H128')]],
+ ['Add little laces.',[s('M80,92V108M90,92V108M100,92V108M110,92V108M120,92V108')]],
+ ['Draw stripes near the ends.',[s('M50,80Q58,100 50,120M150,80Q142,100 150,120')]]]},
+{id:'jersey',cat:'sport',name:'Soccer jersey',steps:[
+ ['Draw the shirt shape.',[s('M70,36L40,52L24,90L50,102L60,82V172H140V82L150,102L176,90L160,52L130,36Q100,56 70,36Z')]],
+ ['Add a round collar.',[s('M76,39Q100,66 124,39')]],
+ ['Draw a big number on it.',[s('M86,92H114L94,146')]],
+ ['Add stripes on the sleeves.',[s('M32,74L56,86M168,74L144,86')]]]},
+{id:'racket',cat:'sport',name:'Tennis racket',steps:[
+ ['Draw a big oval.',[s('M56,72a44,50 0 1,0 88,0a44,50 0 1,0 -88,0')]],
+ ['Draw the handle.',[s('M92,122L90,184H110L108,122')]],
+ ['Add strings down and across.',[s('M80,30V114M100,24V120M120,30V114M60,52H140M58,72H142M60,92H140')]],
+ ['Add a tennis ball.',[s(C(160,164,16)+'M146,156Q160,166 174,156')]]]},
+{id:'hockey',cat:'sport',name:'Hockey stick',steps:[
+ ['Draw a long stick.',[s('M114,18L130,22L96,152L80,148Z')]],
+ ['Add the blade at the bottom.',[s('M80,148L58,164Q52,178 66,178H118L96,152')]],
+ ['Draw tape on the stick.',[s('M110,36L126,40M106,52L122,56')]],
+ ['Add a puck.',[s('M132,168a18,6 0 1,0 36,0a18,6 0 1,0 -36,0M132,168v9M168,168v9M132,177a18,6 0 0,0 36,0')]]]},
+// Animals
+{id:'dog',cat:'animal',name:'Puppy',steps:[
+ ['Draw a big circle for the head.',[s(C(100,100,48))]],
+ ['Add two floppy ears.',[s('M64,70Q36,66 34,108Q36,140 60,124M136,70Q164,66 166,108Q164,140 140,124')]],
+ ['Draw two eyes.',[f(C(84,94,6)+C(116,94,6))]],
+ ['Add a nose and a mouth.',[f('M90,110a10,7 0 1,0 20,0a10,7 0 1,0 -20,0'),s('M100,117V124M100,124Q90,134 82,126M100,124Q110,134 118,126')]],
+ ['Draw a tongue and a spot.',[s('M93,129Q100,146 107,129'),s(C(118,72,9))]]]},
+{id:'bunny',cat:'animal',name:'Bunny',steps:[
+ ['Draw a circle for the head.',[s(C(100,122,40))]],
+ ['Add two tall ears.',[s('M82,86Q64,20 82,16Q100,20 94,84M118,86Q136,20 118,16Q100,20 106,84')]],
+ ['Draw the inside of the ears.',[s('M85,74Q76,36 83,28Q91,36 90,74M115,74Q124,36 117,28Q109,36 110,74')]],
+ ['Add eyes, a nose and whiskers.',[f(C(86,116,5)+C(114,116,5)+'M95,128H105L100,134Z'),s('M80,134H58M80,140L60,148M120,134H142M120,140L140,148')]],
+ ['Draw two big teeth.',[s('M94,141H106V153H94ZM100,141V153')]]]},
+{id:'turtle',cat:'animal',name:'Turtle',steps:[
+ ['Draw a big half circle for the shell.',[s('M40,120Q40,50 100,50Q160,50 160,120Z')]],
+ ['Add a round head.',[s(C(174,104,15))]],
+ ['Draw two legs and a tail.',[s('M54,120L50,142H70L72,120M128,120L130,142H150L146,120M40,112L24,120L40,122')]],
+ ['Draw a shape on the shell.',[s('M84,76H116L128,98L116,120M84,120L72,98L84,76')]],
+ ['Add an eye and a smile.',[f(C(178,99,3.5)),s('M170,110Q177,115 184,110')]]]},
+{id:'elephant',cat:'animal',name:'Elephant',steps:[
+ ['Draw a big circle for the head.',[s(C(100,88,44))]],
+ ['Add two giant ears.',[s('M62,66Q20,50 18,96Q22,140 66,114M138,66Q180,50 182,96Q178,140 134,114')]],
+ ['Draw a long trunk.',[s('M90,124Q88,160 104,176Q122,184 124,166Q110,164 110,124')]],
+ ['Add two eyes.',[f(C(84,80,5)+C(116,80,5))]],
+ ['Draw two little tusks.',[s('M84,118Q78,136 68,134Q74,126 78,114M116,118Q122,136 132,134Q126,126 122,114')]]]},
+{id:'frog',cat:'animal',name:'Frog',steps:[
+ ['Draw a wide oval for the face.',[s('M30,122Q30,72 100,72Q170,72 170,122Q170,162 100,162Q30,162 30,122Z')]],
+ ['Add two bumps for the eyes.',[s(C(68,70,22)+C(132,70,22))]],
+ ['Draw the eyes inside.',[s(C(68,70,12)+C(132,70,12)),f(C(68,70,5)+C(132,70,5))]],
+ ['Give it a big smile.',[s('M58,120Q100,152 142,120')]],
+ ['Add two dots for the nose.',[f(C(92,98,3)+C(108,98,3))]]]},
+{id:'snail',cat:'animal',name:'Snail',steps:[
+ ['Draw a big circle for the shell.',[s(C(112,94,46))]],
+ ['Draw a swirl inside.',[s('M112,94a6,6 0 0,1 12,0a12,12 0 0,1 -24,0a18,18 0 0,1 36,0a24,24 0 0,1 -48,0a30,30 0 0,1 60,0')]],
+ ['Draw the body underneath.',[s('M40,156Q36,104 62,100Q80,100 78,140H162Q178,142 174,156Z')]],
+ ['Add antennas and an eye.',[s('M56,102L46,76M70,100L78,74'),f(C(46,74,4)+C(78,74,4)+C(64,116,4))]],
+ ['Give it a smile.',[s('M52,130Q60,136 68,130')]]]},
+{id:'bird',cat:'animal',name:'Little bird',steps:[
+ ['Draw a round body.',[s(C(96,106,46))]],
+ ['Add a pointy beak.',[s('M140,94L170,104L140,114')]],
+ ['Draw a wing.',[s('M68,108Q90,82 118,100Q104,134 68,108Z')]],
+ ['Add an eye and a tail.',[f(C(118,90,5)),s('M52,94L22,80L30,104L20,122L54,118')]],
+ ['Draw two little legs.',[s('M86,151V172M106,151V172M80,172H92M100,172H112')]]]},
+// Taekwondo
+{id:'dobok',cat:'tkd',name:'Uniform',steps:[
+ ['Draw the jacket shape.',[s('M72,28L38,42L20,94L44,102L58,72V158H142V72L156,102L180,94L162,42L128,28Z')]],
+ ['Draw the V collar.',[s('M72,28L100,90L128,28')]],
+ ['Add the black belt.',[s('M58,116H142V130H58ZM96,130L88,156M104,130L112,156')]],
+ ['Draw the pants under it.',[s('M64,158L60,190H96L100,168L104,190H140L136,158')]]]},
+{id:'board',cat:'tkd',name:'Board break',steps:[
+ ['Draw a big rectangle for the board.',[s('M40,80H160V140H40Z')]],
+ ['Draw a crack down the middle.',[s('M100,80L92,96L108,110L94,124L102,140')]],
+ ['Draw wood lines on the board.',[s('M50,96H82M118,96H150M50,124H84M116,124H150')]],
+ ['Add a fist breaking through!',[s('M80,22H120Q130,22 130,34V54Q130,64 120,64H80Q70,64 70,54V34Q70,22 80,22ZM84,22V38M98,22V38M112,22V38'),s('M58,32H44M58,48H40M142,32H156M142,48H160')]]]},
+{id:'paddle',cat:'tkd',name:'Kick paddle',steps:[
+ ['Draw a big oval.',[s('M58,64a42,46 0 1,0 84,0a42,46 0 1,0 -84,0')]],
+ ['Draw a circle target.',[s(C(100,64,24))]],
+ ['Add the handle.',[s('M92,110V176Q92,186 100,186Q108,186 108,176V110')]],
+ ['Draw a star where to kick.',[s(STAR(100,64,14,6))]]]},
+{id:'punch',cat:'tkd',name:'Strong punch',steps:[
+ ['Draw a circle for the head.',[s(C(70,46,15))]],
+ ['Draw a line for the body.',[s('M70,61V118')]],
+ ['Draw one arm punching far!',[s('M70,78H138'),s(C(146,78,8))]],
+ ['Draw the other arm pulled back.',[s('M70,78L48,96L62,106')]],
+ ['Draw two strong legs.',[s('M70,118L46,170H34M70,118L104,166H116')]],
+ ['Add a belt and power lines.',[s('M60,104H80M70,104L66,116'),s('M162,64L176,58M164,78H180M162,92L176,98')]]]},
+{id:'bow',cat:'tkd',name:'Polite bow',steps:[
+ ['Draw a circle for the head.',[s(C(116,64,15))]],
+ ['Draw the body bending forward.',[s('M102,78L72,122')]],
+ ['Draw an arm down at the side.',[s('M98,84L104,118')]],
+ ['Draw two straight legs.',[s('M72,122L64,176H52M72,122L84,176H96')]],
+ ['Add a belt.',[s('M78,110L92,118M85,114L82,128')]]]},
+{id:'helmet',cat:'tkd',name:'Headgear',steps:[
+ ['Draw a big round helmet shape.',[s('M40,118Q36,38 100,34Q164,38 160,118Q160,150 140,162H60Q40,150 40,118Z')]],
+ ['Draw the face opening.',[s('M64,90Q100,72 136,90Q142,130 120,152H80Q58,130 64,90Z')]],
+ ['Add ear holes on the sides.',[s(C(52,112,7)+C(148,112,7))]],
+ ['Draw a stripe on top.',[s('M68,52Q100,38 132,52')]],
+ ['Draw a happy face inside.',[f(C(88,108,4)+C(112,108,4)),s('M89,124Q100,133 111,124')]]]},
+{id:'flykick',cat:'tkd',name:'Flying kick',steps:[
+ ['Draw a circle for the head.',[s(C(58,50,15))]],
+ ['Draw the body leaning back.',[s('M64,64L92,108')]],
+ ['Kick one leg way out!',[s('M92,108L160,84')]],
+ ['Tuck the other leg under.',[s('M92,108L80,138L106,148')]],
+ ['Add arms and speed lines.',[s('M74,80L52,100M74,80L102,70'),s('M40,140H20M50,156H28M60,172H40')]]]},
+// Things that go
+{id:'bus',cat:'go',name:'School bus',steps:[
+ ['Draw a long box.',[s('M22,58H168Q180,58 180,72V140H22Z')]],
+ ['Add a row of windows.',[s('M34,70H58V94H34ZM68,70H92V94H68ZM102,70H126V94H102ZM136,70H166V94H136Z')]],
+ ['Draw two wheels.',[s(C(56,142,16)+C(148,142,16))]],
+ ['Add a stripe and a light.',[s('M22,112H180'),f(C(172,126,5),'#ffd23f'),s(C(172,126,5))]]]},
+{id:'train',cat:'go',name:'Train',steps:[
+ ['Draw the engine body.',[s('M30,140V92H110V140Z')]],
+ ['Add the cabin on top.',[s('M110,140V50H162V140Z')]],
+ ['Draw a chimney and a window.',[s('M48,92V64H66V92M44,64H70'),s('M124,64H148V88H124Z')]],
+ ['Draw three wheels.',[s(C(52,148,14)+C(90,148,14)+C(140,148,14))]],
+ ['Add puffs of smoke!',[s(C(62,44,9)+C(78,30,11)+C(100,20,13))]]]},
+{id:'boat',cat:'go',name:'Sailboat',steps:[
+ ['Draw the boat bottom.',[s('M30,130H170L148,160H52Z')]],
+ ['Draw a tall mast.',[s('M100,130V28')]],
+ ['Add a big triangle sail.',[s('M104,32L156,120H104Z')]],
+ ['Add a small sail on the other side.',[s('M96,50L54,120H96Z')]],
+ ['Draw waves under the boat.',[s('M22,176Q40,164 58,176Q76,188 94,176Q112,164 130,176Q148,188 166,176Q174,170 180,172')]]]},
+{id:'bike',cat:'go',name:'Bicycle',steps:[
+ ['Draw two big wheels.',[s(C(50,128,32)+C(150,128,32))]],
+ ['Draw the frame like a triangle.',[s('M50,128L92,128L126,84H84L50,128M84,84L92,128M126,84L150,128')]],
+ ['Add a seat and handlebars.',[s('M72,74H96M84,74V84'),s('M126,84L122,64H140')]],
+ ['Draw spokes in the wheels.',[s('M50,96V160M18,128H82M150,96V160M118,128H182')]]]},
+{id:'truck',cat:'go',name:'Dump truck',steps:[
+ ['Draw the cab.',[s('M128,140V76H158L176,104V140Z')]],
+ ['Add a window.',[s('M136,84H156L167,104H136Z')]],
+ ['Draw the big dump box.',[s('M24,120L36,64H120V120Z')]],
+ ['Draw a line under it all.',[s('M24,120V140H128')]],
+ ['Add three big wheels.',[s(C(50,144,15)+C(90,144,15)+C(152,144,15))]]]},
+{id:'heli',cat:'go',name:'Helicopter',steps:[
+ ['Draw a big round body.',[s('M50,100Q50,60 100,60H120Q150,60 150,100Q150,130 120,130H80Q50,130 50,100Z')]],
+ ['Add a long tail.',[s('M150,90H184V104H148M178,90L186,70V90')]],
+ ['Draw a round window.',[s('M58,100Q60,72 96,70V100Z')]],
+ ['Add the spinning blades on top.',[s('M100,60V44M36,44H164')]],
+ ['Draw the landing skids.',[s('M80,130V150M120,130V150M58,150H140Q150,150 152,142')]]]},
+{id:'hotair',cat:'go',name:'Hot air balloon',steps:[
+ ['Draw a big balloon shape.',[s('M100,20Q160,20 160,80Q160,110 120,140H80Q40,110 40,80Q40,20 100,20Z')]],
+ ['Draw curvy stripes down it.',[s('M100,20V140M100,20Q60,60 80,140M100,20Q140,60 120,140')]],
+ ['Draw ropes down.',[s('M82,140L88,160M118,140L112,160')]],
+ ['Add a basket at the bottom.',[s('M84,160H116V184H84Z')]]]}
+];
+const SKIN='#f2c79a',GI='#cfe3fb';
+const MOREPAINT={
+ icecream:[{d:'M62,92Q50,40 100,36Q150,40 138,92Z',c:'#ff9ec4'},[0,0,'#e9b067'],{d:C(100,28,9),c:'#ef3e36'}],
+ owl:[{d:'M62,58L54,26L84,46ZM138,58L146,26L116,46Z',c:'#8a5a3b'},[0,0,'#b07a45'],{d:'M70,166Q70,130 100,128Q130,130 130,166Z',c:'#f3d9a8'},[2,0,'#ffffff'],[3,0,'#ffb02e']],
+ bfly:[[1,0,'#8a4fd8'],[2,0,'#ff6fae'],[0,0,'#5a4a6a'],[4,0,'#ffd23f']],
+ flower:[[1,0,'#ff6fae'],[0,0,'#ffd23f'],[3,0,'#2bb673'],{d:'M100,128V184',c:'#2bb673',w:9}],
+ stocking:[[1,0,'#ef3e36'],{d:'M128,128Q110,132 112,156L128,154Z',c:'#ffffff'},[0,0,'#ffffff'],[3,0,'#ffd23f']],
+ santahat:[[0,0,'#ef3e36'],[1,0,'#ffffff'],[2,0,'#ffffff']],
+ bell:[[1,0,'#e0a81e'],[0,0,'#ffc93c'],[2,0,'#ef3e36']],
+ reindeer:[{d:'M82,62Q72,32 56,22M70,40L52,42M76,50Q62,52 58,62M118,62Q128,32 144,22M130,40L148,42M124,50Q138,52 142,62',c:'#8a5a3b',w:11},[1,0,'#a8743f'],[0,0,'#b98550'],{d:C(100,146,12),c:'#ef3e36'}],
+ snowflake:[{d:'M100,28V172M28,100H172M49,49L151,151M151,49L49,151',c:'#9fdcff',w:14},{d:SNOWV,c:'#9fdcff',w:12},{d:C(100,100,12),c:'#ffffff'}],
+ bball:[[0,0,'#ff8c2b']],
+ hoop:[[0,0,'#eef5ff'],{d:'M80,50H120V82H80Z',c:'#ef3e36',w:9},{d:'M66,98a34,8 0 1,0 68,0a34,8 0 1,0 -68,0',c:'#ff8c2b',w:10},{d:C(162,150,16),c:'#ff8c2b'}],
+ baseball:[[0,0,'#ffffff'],{d:'M58,48Q84,100 58,152M142,48Q116,100 142,152',c:'#ef3e36',w:10}],
+ football:[[0,0,'#9a5328'],{d:'M50,80Q58,100 50,120M150,80Q142,100 150,120',c:'#ffffff',w:9},{d:'M72,100H128',c:'#ffffff',w:8}],
+ jersey:[[0,0,'#2b59c3'],{d:'M86,92H114L94,146',c:'#ffffff',w:13},{d:'M32,74L56,86M168,74L144,86',c:'#ffffff',w:9}],
+ racket:[{d:'M56,72a44,50 0 1,0 88,0a44,50 0 1,0 -88,0',c:'#eafbea'},{d:'M56,72a44,50 0 1,0 88,0a44,50 0 1,0 -88,0',c:'#ef3e36',w:13,line:1},{d:'M92,122L90,184H110L108,122Z',c:'#3b3858'},{d:C(160,164,16),c:'#d4f03a'}],
+ hockey:[[0,0,'#c99561'],{d:'M80,148L58,164Q52,178 66,178H118L96,152Z',c:'#c99561'},{d:'M110,36L126,40M106,52L122,56',c:'#ffffff',w:9},{d:'M132,168v9a18,6 0 0,0 36,0v-9a18,6 0 1,0 -36,0Z',c:'#3b3858'}],
+ dog:[[1,0,'#8a5a3b'],[0,0,'#d9a05b'],{d:'M93,129Q100,146 107,129Z',c:'#ff7aa2'},{d:C(118,72,9),c:'#8a5a3b'}],
+ bunny:[[1,0,'#e6e1f2'],[0,0,'#e6e1f2'],[2,0,'#ffb3c9'],[4,0,'#ffffff']],
+ turtle:[[2,0,'#7fcf6a'],[1,0,'#7fcf6a'],[0,0,'#2fa35a'],{d:'M84,76H116L128,98L116,120H84L72,98Z',c:'#8fdc7a'}],
+ elephant:[[1,0,'#a3aec4'],[2,0,'#b9c3d6'],[0,0,'#b9c3d6'],[4,0,'#ffffff']],
+ frog:[[0,0,'#5cc46a'],[1,0,'#5cc46a'],{d:C(68,70,12)+C(132,70,12),c:'#ffffff'},{d:'M58,120Q100,152 142,120Z',c:'#ff7aa2'}],
+ snail:[[2,0,'#bfe58a'],[0,0,'#ff8c2b'],{d:'M112,94a6,6 0 0,1 12,0a12,12 0 0,1 -24,0a18,18 0 0,1 36,0a24,24 0 0,1 -48,0a30,30 0 0,1 60,0',c:'#ffd23f',w:7}],
+ bird:[[3,1,'#2b59c3'],[0,0,'#4aa8ff'],[2,0,'#2b59c3'],{d:'M140,94L170,104L140,114Z',c:'#ffb02e'},{d:'M86,151V172M106,151V172',c:'#ffb02e',w:8}],
+ dobok:[{d:'M64,158L60,190H96L100,168L104,190H140L136,158Z',c:'#ffffff'},[0,0,'#ffffff'],{d:'M72,28L100,90L128,28',c:'#3b3858',w:10},{d:'M58,116H142V130H58Z',c:'#1d1b3a'},{d:'M96,130L88,156M104,130L112,156',c:'#1d1b3a',w:8}],
+ board:[[0,0,'#e9b067'],[3,0,SKIN]],
+ paddle:[{d:'M92,110V176Q92,186 100,186Q108,186 108,176V110Z',c:'#3b3858'},[0,0,'#ef3e36'],[1,0,'#ffffff'],[3,0,'#ffd23f']],
+ punch:[{d:'M70,61V118',c:GI,w:18},{d:'M70,118L46,170M70,118L104,166',c:GI,w:15},{d:'M70,78H138M70,78L48,96L62,106',c:GI,w:13},[0,0,SKIN],{d:C(146,78,8),c:SKIN},{d:'M60,104H80',c:'#ef3e36',w:8}],
+ bow:[{d:'M102,78L72,122',c:GI,w:18},{d:'M72,122L64,176M72,122L84,176',c:GI,w:15},{d:'M98,84L104,118',c:GI,w:13},[0,0,SKIN],{d:'M78,110L92,118',c:'#ef3e36',w:8}],
+ helmet:[[0,0,'#ef3e36'],[1,0,SKIN],[2,0,'#3b3858'],{d:'M68,52Q100,38 132,52',c:'#ffffff',w:9}],
+ flykick:[{d:'M64,64L92,108',c:GI,w:18},{d:'M92,108L160,84M92,108L80,138L106,148',c:GI,w:15},{d:'M74,80L52,100M74,80L102,70',c:GI,w:13},[0,0,SKIN]],
+ bus:[[0,0,'#ffc93c'],[1,0,'#9fdcff'],[2,0,'#3b3858']],
+ train:[[0,0,'#ef3e36'],[1,0,'#2b59c3'],{d:'M48,92V64H66V92Z',c:'#3b3858'},{d:'M124,64H148V88H124Z',c:'#9fdcff'},[3,0,'#3b3858'],[4,0,'#ececf4']],
+ boat:[{d:'M22,176Q40,164 58,176Q76,188 94,176Q112,164 130,176Q148,188 166,176Q174,170 180,172V190H22Z',c:'#9fdcff'},[0,0,'#ef3e36'],[2,0,'#ffffff'],[3,0,'#ffd23f']],
+ bike:[{d:C(50,128,32)+C(150,128,32),c:'#3b3858',w:10,line:1},{d:'M50,128L92,128L126,84H84L50,128M84,84L92,128M126,84L150,128',c:'#ef3e36',w:9}],
+ truck:[[2,0,'#ff8c2b'],{d:'M24,120H128V140H24Z',c:'#3b3858'},[0,0,'#ffc93c'],[1,0,'#9fdcff'],[4,0,'#3b3858']],
+ heli:[{d:'M150,90H184V104H148ZM178,90L186,70V90Z',c:'#ef3e36'},[0,0,'#ef3e36'],[2,0,'#9fdcff']],
+ hotair:[[0,0,'#ef3e36'],{d:'M100,20Q60,60 80,140H100Z',c:'#ffd23f'},{d:'M100,20Q140,60 120,140H100Z',c:'#2b59c3'},[3,0,'#c99561']]
+};
+
 const CATS=[['all','All'],['num','Numbers'],['shape','Shapes'],['xmas','Christmas'],['sport','Soccer and sports'],['animal','Animals'],['tkd','Taekwondo'],['go','Things that go']];
 const BG={num:'#8a4fd8',shape:'#ff6fae',xmas:'#0f7b6c',sport:'#2bb673',animal:'#ff8c2b',tkd:'#ef3e36',go:'#2b59c3'};
 const L=[
@@ -349,7 +603,8 @@ const L=[
  ['Add the top wing.',[s('M95,92L118,48H134L126,92')]],
  ['Add the bottom wing.',[s('M95,120L118,164H134L126,120')]],
  ['Draw the tail.',[s('M40,94L30,64H44L62,92')]],
- ['Add little windows.',[f(C(76,105,4)+C(92,105,4)+C(108,105,4)+C(150,105,5))]]]}
+ ['Add little windows.',[f(C(76,105,4)+C(92,105,4)+C(108,105,4)+C(150,105,5))]]]},
+...MORE
 ];
 L.forEach(l=>l.steps.push(['Now color it in with your favorite colors!',[]]));
 const PAINT={
@@ -377,6 +632,7 @@ const PAINT={
  rocket:[{d:'M78,130Q100,192 122,130Z',c:'#ff8c2b'},{d:'M71,102L44,146L71,132ZM129,102L156,146L129,132Z',c:'#ef3e36'},[0,0,'#e8eef5'],[1,0,'#7fd8ff']],
  plane:[{d:'M95,92L118,48H134L126,92ZM95,120L118,164H134L126,120ZM40,94L30,64H44L62,92Z',c:'#2b59c3'},[0,0,'#e8eef5']]
 };
+Object.assign(PAINT,MOREPAINT);
 const KINDC={sun:'#ffcf3a',balloon:'#ff6f8f',apple:'#ef3e36',ball:'#4aa8ff',cookie:'#d9a05b',bubble:'#bfe9ff'};
 NUMS.forEach((l,n)=>{PAINT[l.id]=[{d:DIG[n],c:'#d6c4f7',w:16},n?[1,0,KINDC[NITEM[n]]]:[1,0,'#e3f1ff']]});
 function colorArt(l){const P=PAINT[l.id];if(!P)return '';const D=(st,e)=>l.steps[st][1][e].d;
