@@ -40,9 +40,25 @@ h1 span{display:inline-block;transform:rotate(-3deg)}
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:var(--line);border-radius:999px;padding:6px 14px;font-size:20px}
 .starico{width:26px;height:26px;fill:var(--orange);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
 .cats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.cats:empty{display:none}
+.cats{align-items:center;gap:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.top{flex-wrap:nowrap}
+.top h1{flex:1;min-width:0;font-size:clamp(32px,6vw,54px)}
+.chip.sfx{width:56px;height:56px;min-height:56px;padding:0;justify-content:center;border-radius:50%}
+.stk-btn{display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:6px 18px;border-radius:999px;font-size:20px;white-space:nowrap}
+.stk-btn b{font-size:22px}
+.back-all{border-radius:999px;min-height:52px;padding:6px 18px;font-size:20px}
+.cat-title{font-size:clamp(28px,4vw,36px);margin:0;display:flex;align-items:center;gap:12px}
+.cat-title i{width:22px;height:22px;border-radius:50%;border:3px solid var(--ink)}
+.rowh .tt{background:none;border:0;box-shadow:none;padding:4px 0;min-height:48px;font-size:clamp(24px,3.2vw,30px);font-weight:700;display:flex;align-items:center;gap:10px;color:var(--ink)}
+.rowh .tt i{width:18px;height:18px;border-radius:50%;border:3px solid var(--ink);flex:none}
+.rowh .tt .go{font-size:1.1em;line-height:1;opacity:.7}
+.rowh .tt small{font-size:16px;font-weight:600;opacity:.6;margin-left:4px}
+.rowh .tt:active{transform:translateY(2px)}
 .cats button{border-radius:999px;font-size:19px}
 .cats button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.rows{display:grid;gap:26px}
+.rows{display:grid;gap:34px;margin-top:22px}
 .rowh{display:flex;align-items:center;gap:10px;margin:0 0 8px;flex-wrap:wrap}
 .rowh h2{font-size:clamp(24px,3vw,30px);margin:0;line-height:1.1;display:flex;align-items:center;gap:10px}
 .rowh h2 i{width:18px;height:18px;border-radius:50%;border:3px solid var(--ink);flex:none}
@@ -51,8 +67,8 @@ h1 span{display:inline-block;transform:rotate(-3deg)}
 .rowh .all{min-height:48px;padding:4px 16px;font-size:17px;border-radius:999px}
 .strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 16px;margin:0 -4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .strip::-webkit-scrollbar{display:none}
-.strip .card{flex:0 0 clamp(150px,19vw,190px);scroll-snap-align:start}
-@media(max-width:600px){.rowh .ar{display:none}.cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:14px -4px;padding:0 4px 8px}.cats::-webkit-scrollbar{display:none}.cats button{flex:none}#sfxLbl{display:none}.top h1{flex:1 0 100%}}
+.strip .card{flex:0 0 clamp(170px,24vw,230px);scroll-snap-align:start}
+@media(max-width:600px){.rowh .ar{display:none}.cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:14px -4px;padding:0 4px 8px}.cats::-webkit-scrollbar{display:none}.cats button{flex:none}#sfxLbl{display:none}.stk-btn span{display:none}}
 .chip.sfx{cursor:pointer;min-height:48px;box-shadow:0 4px 0 var(--ink)}
 .chip.sfx[aria-pressed=false]{opacity:.6}
 .card:active{animation:boing .25s ease}
@@ -60,7 +76,7 @@ h1 span{display:inline-block;transform:rotate(-3deg)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px}
 .card{display:flex;flex-direction:column;align-items:stretch;padding:0;overflow:hidden;border-radius:24px;text-align:left;box-shadow:0 6px 0 var(--ink)}
 .card .art{aspect-ratio:1;display:block;width:100%}
-.card .nm{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:10px 14px;background:var(--paper);border-top:var(--line);font-size:20px}
+.card .nm{flex:1;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:12px 16px;min-height:58px;line-height:1.15;background:var(--paper);border-top:var(--line);font-size:20px}
 .card .nm small{font-size:14px;font-weight:500}
 .lessonbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .lessonbar h2{margin:0;font-size:30px;line-height:1.05}
@@ -138,9 +154,8 @@ h1 span{display:inline-block;transform:rotate(-3deg)}
 <section class="view on" id="home"><div class="wrap">
   <div class="top">
     <h1 class="grow"><span>Draw</span> With Me</h1>
-    <span class="chip" aria-label="Stars earned"><svg class="starico" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z"/></svg><b id="starCount">0</b></span>
-    <button class="chip sfx" id="sfxBtn" aria-pressed="true" aria-label="Sound effects"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="sfxWave" d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><span id="sfxLbl">Sounds on</span></button>
-    <button id="toGal">Stickers and art</button>
+    <button class="chip sfx" id="sfxBtn" aria-pressed="true" aria-label="Sound effects"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="sfxWave" d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><span id="sfxLbl" class="sr">Sounds on</span></button>
+    <button id="toGal" class="stk-btn"><svg class="starico" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z"/></svg><b id="starCount">0</b><span>Stickers</span></button>
   </div>
   <div class="cats" id="cats"></div>
   <div class="rows" id="rows"></div>
@@ -653,14 +668,14 @@ function total(){return Object.values(stars).reduce((a,b)=>a+b,0)}
 
 function home(){
   $('starCount').textContent=total();
-  $('cats').innerHTML=CATS.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===cat}">${n}</button>`).join('');
+  $('cats').innerHTML=cat==='all'?'':`<button class="back-all" data-k="all">&#8249; All</button><h2 class="cat-title"><i style="background:${BG[cat]}"></i>${CATS.find(c=>c[0]===cat)[1]}</h2>`;
   const card=l=>`<button class="card" data-id="${l.id}" style="background:${BG[l.cat]}">
     <svg class="art" viewBox="-14 -14 228 228"><circle cx="100" cy="100" r="104" fill="#fffdf6" opacity=".95"/>${colorArt(l)}${full(l,l.steps.length,INK,5)}</svg>
-    <span class="nm"><span>${l.name}<br><small>${l.steps.length} steps</small></span>${stars[l.id]?'<svg class="starico" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z"/></svg>':''}</span></button>`;
+    <span class="nm"><span>${l.name}</span>${stars[l.id]?'<svg class="starico" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z"/></svg>':''}</span></button>`;
   if(cat==='all'){
     $('grid').innerHTML='';
     $('rows').innerHTML=CATS.filter(([k])=>k!=='all').map(([k,n])=>{const ls=L.filter(l=>l.cat===k),done=ls.filter(l=>stars[l.id]).length;
-      return `<section><div class="rowh"><h2 class="grow"><i style="background:${BG[k]}"></i>${n} <small>${done} of ${ls.length}</small></h2><button class="ar" data-dir="-1" data-row="${k}" aria-label="Scroll ${n} left">&#8249;</button><button class="ar" data-dir="1" data-row="${k}" aria-label="Scroll ${n} right">&#8250;</button><button class="all" data-k="${k}">See all</button></div><div class="strip" id="row-${k}">${ls.map(card).join('')}</div></section>`}).join('');
+      return `<section><div class="rowh"><button class="tt" data-k="${k}"><i style="background:${BG[k]}"></i>${n}<span class="go">&#8250;</span><small>${done} of ${ls.length}</small></button></div><div class="strip" id="row-${k}">${ls.map(card).join('')}</div></section>`}).join('');
   }else{$('rows').innerHTML='';$('grid').innerHTML=L.filter(l=>l.cat===cat).map(card).join('')}
   show('home');
 }
@@ -769,11 +784,11 @@ function gallery(){const b=$('galBody');const got=L.filter(l=>stars[l.id]).lengt
   :`<div class="empty">No drawings yet. Pick a lesson, draw on the iPad, and tap I did it! to save it here.</div>`);
   b.querySelectorAll('figure').forEach((fg,i)=>{fg.querySelector('img').src=art[i].img;fg.querySelector('span').textContent=art[i].name});show('gallery')}
 
-$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.k;home()}});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b){cat=b.dataset.k;home()}});
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(b.dataset.id)});
 $('rows').addEventListener('click',e=>{const c=e.target.closest('.card');if(c){open(c.dataset.id);return}
   const a=e.target.closest('.ar');if(a){const s=$('row-'+a.dataset.row);s.scrollBy({left:(+a.dataset.dir)*s.clientWidth*.8,behavior:'smooth'});return}
-  const k=e.target.closest('.all');if(k){cat=k.dataset.k;home()}});
+  const k=e.target.closest('.tt');if(k){cat=k.dataset.k;home()}});
 $('toGal').onclick=gallery;$('galBack').onclick=home;$('back').onclick=()=>{stop();home()};
 let delId=null;const ask=$('ask');
 function closeAsk(){ask.classList.remove('on');delId=null}
